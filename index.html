@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Counter App V2 - Module 1</title>
+    <title>Simple Counter App V2 - Complete</title>
     <!-- Sử dụng Tailwind CSS cho styling -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -43,7 +42,7 @@
                     class="bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition duration-300 transform hover:scale-[1.02]">
                 Giảm (-1)
             </button>
-            <!-- MODULE 1 V2: NÚT RESET -->
+            <!-- MODULE 1 V2 CHANGE: Thêm nút Reset -->
             <button onclick="resetCounter()" 
                     class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition duration-300 transform hover:scale-[1.02]">
                 Đặt lại (Reset)
@@ -58,11 +57,14 @@
         let valueElement;
         let increaseBtn;
 
+        // MODULE 2 V2 CHANGE: Thêm hằng số giới hạn
+        const MAX_COUNT = 50; 
+        
         // State
         let count = 0;
         
         /**
-         * Cập nhật hiển thị giá trị. (V1 logic)
+         * Cập nhật hiển thị giá trị và trạng thái nút.
          */
         function updateDisplay() {
             // Đảm bảo phần tử tồn tại trước khi cập nhật
@@ -70,32 +72,44 @@
 
             valueElement.textContent = count;
             
-            // Logic Giới hạn (MODULE 2 V2) KHÔNG CÓ ở nhánh này.
-            increaseBtn.disabled = false;
-            increaseBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-            valueElement.classList.remove('ring-2', 'ring-red-500');
+            // MODULE 2 V2 CHANGE: Thêm logic disable nút khi đạt MAX_COUNT
+            if (count >= MAX_COUNT) {
+                increaseBtn.disabled = true;
+                increaseBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                valueElement.classList.add('ring-2', 'ring-red-500'); // Hiển thị cảnh báo
+            } else {
+                increaseBtn.disabled = false;
+                increaseBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                valueElement.classList.remove('ring-2', 'ring-red-500');
+            }
         }
 
         /**
-         * Tăng giá trị đếm lên 1. (V1 logic, KHÔNG CÓ kiểm tra giới hạn)
+         * Tăng giá trị đếm lên 1.
          */
         function increaseCounter() {
-            count += 1;
-            updateDisplay();
-            console.log('Tăng V1 (+1): ' + count);
+            // MODULE 2 V2 CHANGE: Kiểm tra giới hạn trước khi tăng
+            if (count < MAX_COUNT) { 
+                count += 1;
+                updateDisplay();
+                console.log('Tăng M2 (+1): ' + count);
+            } else {
+                console.log('KHÔNG THỂ TĂNG: Đã đạt giới hạn tối đa: ' + MAX_COUNT);
+            }
         }
         
         /**
-         * Giảm giá trị đếm xuống 1. (V1 logic)
+         * Giảm giá trị đếm xuống 1.
          */
         function decreaseCounter() {
             count -= 1;
             updateDisplay();
-            console.log('Giảm: ' + count);
+            // LƯU Ý: Dòng console.log này sẽ bị ghi đè bởi Hotfix sau này (Merge Commit 8)
+            console.log('Giảm: ' + count); 
         }
 
         // MODULE 1 V2 CHANGE: Thêm chức năng Reset
-        /**
+        /** 
          * Đặt lại bộ đếm về 0.
          */
         function resetCounter() {
@@ -116,4 +130,3 @@
     </script>
 </body>
 </html>
-
